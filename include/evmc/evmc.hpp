@@ -3,6 +3,11 @@
 // Licensed under the Apache License, Version 2.0.
 #pragma once
 
+// evm-next-contract: C++20 stdlib backports for the CDT clang-9 toolchain. Hijacked here
+// because evmc.hpp is included by every C++ TU (evmone, evmone::state, contract glue), so
+// this single line injects std::bit_cast/bit_width/cmp_*/ssize/ranges::* everywhere.
+#include <cxx20_compat.hpp>
+
 #include <evmc/evmc.h>
 #include <evmc/helpers.h>
 #include <evmc/hex.hpp>
